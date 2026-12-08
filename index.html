@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ferro: virtual machines for Apple Silicon</title>
-  <meta name="description" content="Ferro runs macOS, Windows and Linux side by side on your Mac. A fast, native, free and open source virtual machine app for Apple Silicon, written in Rust.">
+  <title>Ferro: Free VM for Mac – Run Windows &amp; Linux on Apple Silicon</title>
+  <meta name="description" content="Ferro is a free, open source virtual machine app for Mac. Run Windows 11, Linux and macOS VMs on Apple Silicon (M1, M2, M3, M4) at near-native speed. A free alternative to Parallels, with no account or subscription.">
   <meta name="theme-color" content="#F5F2ED" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#14110F" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
@@ -14,16 +14,17 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ferro">
   <meta property="og:url" content="https://ferro-vm.vercel.app/">
-  <meta property="og:title" content="Ferro: virtual machines for Apple Silicon">
-  <meta property="og:description" content="macOS, Windows and Linux, side by side on your Mac. Free, open source, no account, no telemetry.">
-  <meta property="og:image" content="https://ferro-vm.vercel.app/assets/icon-512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Ferro app icon">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Ferro: virtual machines for Apple Silicon">
-  <meta name="twitter:description" content="macOS, Windows and Linux, side by side on your Mac. Free, open source, no account, no telemetry.">
-  <meta name="twitter:image" content="https://ferro-vm.vercel.app/assets/icon-512.png">
+  <meta property="og:title" content="Ferro: Free VM for Mac – Run Windows &amp; Linux on Apple Silicon">
+  <meta property="og:description" content="Run Windows 11, Linux and macOS virtual machines on your Apple Silicon Mac. Free and open source: no account, no subscription, no telemetry.">
+  <meta property="og:image" content="https://ferro-vm.vercel.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ferro: free virtual machines for Apple Silicon Macs. macOS, Windows, Linux.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ferro: Free VM for Mac – Run Windows &amp; Linux on Apple Silicon">
+  <meta name="twitter:description" content="Run Windows 11, Linux and macOS virtual machines on your Apple Silicon Mac. Free and open source: no account, no subscription, no telemetry.">
+  <meta name="twitter:image" content="https://ferro-vm.vercel.app/assets/og.png">
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/icon-512.png" type="image/png" sizes="512x512">
@@ -48,15 +49,107 @@
         "url": "https://ferro-vm.vercel.app/",
         "image": "https://ferro-vm.vercel.app/assets/icon-512.png",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "macOS 14 or later (Apple Silicon)",
-        "license": "https://github.com/ToNorz/ferro",
+        "operatingSystem": "macOS 14 or later",
+        "license": [
+          "https://opensource.org/license/mit",
+          "https://www.apache.org/licenses/LICENSE-2.0"
+        ],
         "downloadUrl": "https://github.com/ToNorz/ferro/releases/latest",
-        "sameAs": ["https://github.com/ToNorz/ferro"],
+        "sameAs": [
+          "https://github.com/ToNorz/ferro"
+        ],
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        }
+        },
+        "alternateName": "Ferro VM",
+        "applicationSubCategory": "Virtual machine",
+        "processorRequirements": "Apple Silicon (M1, M2, M3, M4 or newer)",
+        "isAccessibleForFree": true,
+        "keywords": "virtual machine for Mac, VM for Mac, run Windows on Mac, Windows 11 on Apple Silicon, Linux on Mac, macOS VM, Parallels alternative, free VM Mac",
+        "featureList": [
+          "Run macOS, Windows 11 and Linux virtual machines",
+          "Near-native speed on Apple Virtualization.framework",
+          "x86_64 Windows and Linux through built-in QEMU",
+          "Run Windows .exe apps without a VM through Wine",
+          "Suspend, resume and snapshots",
+          "Shared folders, clipboard, sound and microphone",
+          "Rosetta for Linux",
+          "No account, no subscription, no telemetry"
+        ],
+        "codeRepository": "https://github.com/ToNorz/ferro",
+        "programmingLanguage": "Rust"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ferro-vm.vercel.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best free virtual machine app for Mac?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ferro is a free, open source virtual machine app made for Macs with Apple Silicon. It runs macOS, Windows 11 and Linux in their own native windows, using Apple's Virtualization.framework for near-native speed and a built-in QEMU for everything else. There is no account, subscription or telemetry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I run Windows 11 on an M1, M2, M3 or M4 Mac?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Ferro runs Windows 11 for ARM at near-native speed on any Apple Silicon Mac. It gets the installer past its TPM and Secure Boot checks and lets you set up a local account without signing in. Intel (x86_64) editions of Windows 10 and 11 also run, through emulation, which is fine for light use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Ferro a free alternative to Parallels Desktop, VMware Fusion and UTM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ferro does the same everyday job: running Windows, Linux and macOS virtual machines on an Apple Silicon Mac. It is free and open source under MIT or Apache-2.0 with no subscription. It also runs single Windows programs through Wine without a virtual machine, and supports suspend, resume and snapshots."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I run Windows programs on a Mac without installing Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Drop an .exe on Ferro and it runs through Wine, with Rosetta 2 translating Intel code and DirectX drawn with Metal. Each bottle has its own C: drive and registry, and you don't need a Windows license."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I run Linux on a Mac with Apple Silicon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Any ARM64 Linux installer ISO, such as Ubuntu, Fedora or Debian, runs at near-native speed on Apple's Virtualization.framework. Rosetta for Linux runs x86 programs fast inside the ARM64 guest, and x86_64 Linux guests run through QEMU emulation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I run macOS in a virtual machine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click +, pick macOS and press Create. Ferro downloads Apple's latest restore image and installs it while you watch, or you can bring your own .ipsw file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Ferro work on Intel Macs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Ferro needs a Mac with Apple Silicon (M1 or newer) running macOS 14 Sonoma or later."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Ferro safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ferro is open source, so anyone can read its code. It needs no kernel extensions, collects no data, and every release ships with SHA-256 checksums and build provenance attested on GitHub. Each virtual machine runs in its own process, so a crashing guest can't take down the app."
+            }
+          }
+        ]
       }
     ]
   }
@@ -86,6 +179,7 @@
         <a href="#guests">Guests</a>
         <a href="#features">Features</a>
         <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/ToNorz/ferro/blob/main/CHANGELOG.md">Changelog</a>
       </nav>
       <a class="gh" href="https://github.com/ToNorz/ferro" data-gh-link>
@@ -110,9 +204,9 @@
           <h1>macOS, Windows and Linux, side&nbsp;by&nbsp;side on your&nbsp;Mac.</h1>
 
           <p class="lede">
-            Ferro is a fast, native virtual machine app for Apple Silicon. It runs on the
-            hypervisor built into macOS, so there are no kernel extensions and nothing
-            slowing your Mac down.
+            Ferro is a free, fast, native virtual machine (VM) app for Macs with Apple
+            Silicon. It runs on the hypervisor built into macOS, so there are no kernel
+            extensions and nothing slowing your Mac down.
           </p>
 
           <div class="cta">
@@ -129,7 +223,7 @@
 
           <p class="meta">
             <span>macOS 14 or later</span>
-            <span>Apple Silicon (M1 and newer)</span>
+            <span>Apple Silicon: M1, M2, M3, M4 and newer</span>
             <span data-size>Free &amp; open source</span>
           </p>
         </div>
@@ -348,6 +442,51 @@ open target/release/Ferro.app</code></pre>
             </div>
             <a class="link" href="https://github.com/ToNorz/ferro/blob/main/CONTRIBUTING.md">Contributing guide &rarr;</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">06 &mdash; Questions</p>
+          <h2 id="faq-title">Virtual machines on a Mac, answered.</h2>
+        </header>
+
+        <div class="faq">
+          <details class="faq__item">
+            <summary><h3>What is the best free virtual machine app for Mac?</h3></summary>
+            <p>Ferro is a free, open source virtual machine app made for Macs with Apple Silicon. It runs macOS, Windows 11 and Linux in their own native windows, using Apple&rsquo;s Virtualization.framework for near-native speed and a built-in QEMU for everything else. There is no account, subscription or telemetry.</p>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Can I run Windows 11 on an M1, M2, M3 or M4 Mac?</h3></summary>
+            <p>Yes. Ferro runs Windows 11 for ARM at near-native speed on any Apple Silicon Mac. It gets the installer past its TPM and Secure Boot checks and lets you set up a local account without signing in. Intel (x86_64) editions of Windows 10 and 11 also run, through emulation, which is fine for light use.</p>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Is Ferro a free alternative to Parallels Desktop, VMware Fusion and UTM?</h3></summary>
+            <p>Ferro does the same everyday job: running Windows, Linux and macOS virtual machines on an Apple Silicon Mac. It is free and open source under MIT or Apache-2.0 with no subscription. It also runs single Windows programs through Wine without a virtual machine, and supports suspend, resume and snapshots.</p>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Can I run Windows programs on a Mac without installing Windows?</h3></summary>
+            <p>Yes. Drop an .exe on Ferro and it runs through Wine, with Rosetta 2 translating Intel code and DirectX drawn with Metal. Each bottle has its own C: drive and registry, and you don&rsquo;t need a Windows license.</p>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Can I run Linux on a Mac with Apple Silicon?</h3></summary>
+            <p>Yes. Any ARM64 Linux installer ISO, such as Ubuntu, Fedora or Debian, runs at near-native speed on Apple&rsquo;s Virtualization.framework. Rosetta for Linux runs x86 programs fast inside the ARM64 guest, and x86_64 Linux guests run through QEMU emulation.</p>
+          </details>
+          <details class="faq__item">
+            <summary><h3>How do I run macOS in a virtual machine?</h3></summary>
+            <p>Click +, pick macOS and press Create. Ferro downloads Apple&rsquo;s latest restore image and installs it while you watch, or you can bring your own .ipsw file.</p>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Does Ferro work on Intel Macs?</h3></summary>
+            <p>No. Ferro needs a Mac with Apple Silicon (M1 or newer) running macOS 14 Sonoma or later.</p>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Is Ferro safe?</h3></summary>
+            <p>Ferro is open source, so anyone can read its code. It needs no kernel extensions, collects no data, and every release ships with SHA-256 checksums and build provenance attested on GitHub. Each virtual machine runs in its own process, so a crashing guest can&rsquo;t take down the app.</p>
+          </details>
         </div>
       </div>
     </section>

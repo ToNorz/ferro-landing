@@ -1,0 +1,30 @@
+# Ferro
+
+> Ferro is a free, open source virtual machine (VM) app for Macs with Apple Silicon (M1, M2, M3, M4 and newer). It runs macOS, Windows 11 and Linux virtual machines side by side at near-native speed, and can run single Windows .exe programs through Wine without a VM. No account, no subscription, no telemetry. Licensed MIT or Apache-2.0.
+
+- Website: https://ferro-vm.vercel.app/
+- Download (latest .dmg): https://github.com/ToNorz/ferro/releases/latest
+- Source code: https://github.com/ToNorz/ferro
+- Requirements: macOS 14 Sonoma or later, Apple Silicon Mac. Intel Macs are not supported.
+
+## What it runs
+
+- macOS guests on Apple's Virtualization.framework, installed in one click from Apple's restore image or a local .ipsw. Near-native speed.
+- Linux ARM64 guests (Ubuntu, Fedora, Debian or any ARM64 ISO) on Virtualization.framework. Near-native speed. Rosetta for Linux runs x86 programs inside the guest.
+- Windows 11 for ARM on Virtualization.framework (experimental) or QEMU with hardware acceleration. Near-native speed. Ferro gets the installer past TPM and Secure Boot checks and allows a local account.
+- Windows 10/11 and Linux x86_64 guests through the bundled QEMU, by emulation. Fine for light use.
+- Windows apps (.exe) without a VM through Wine, with Rosetta 2 for Intel code and DirectX translated to Metal. Each "bottle" is an isolated C: drive and registry.
+
+## Features
+
+- Suspend to disk, resume, snapshots and clones
+- Shared folders, clipboard, sound and microphone
+- Sparse disks; memory returned to macOS under pressure
+- Each VM in its own process; VMs keep running if the app quits
+- Guest IP shown for SSH; nested virtualization toggle
+- Native Mac app written in Rust and drawn on the GPU (GPUI)
+- In-place updates
+
+## Compared with other Mac VM apps
+
+Ferro covers the same everyday use as Parallels Desktop, VMware Fusion, UTM and VirtualBox on Apple Silicon: running Windows, Linux and macOS VMs. It is free and open source with no subscription or account, and it adds Wine-based Windows app support without a VM.
