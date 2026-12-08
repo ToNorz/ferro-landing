@@ -1,0 +1,13 @@
+{
+  "name": "Ferro",
+  "short_name": "Ferro",
+  "description": "Virtual machines for Apple Silicon.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F5F2ED",
+  "theme_color": "#F5F2ED",
+  "icons": [
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
