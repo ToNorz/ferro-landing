@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ferro.colet.ink/sitemap.xml
+Sitemap: https://ferro-vm.vercel.app/sitemap.xml

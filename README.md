@@ -5,7 +5,7 @@ no third-party requests besides GitHub's public API.
 
 - `index.html`, `styles.css`, `main.js`, `assets/`
 - `robots.txt`, `sitemap.xml`, `site.webmanifest`, `vercel.json`: search and hosting config for
-  https://ferro.colet.ink. If the domain changes, update it there and in the `<head>` of
+  https://ferro-vm.vercel.app. If the domain changes, update it there and in the `<head>` of
   `index.html` (canonical, Open Graph, JSON-LD).
 - `main.js` reads the latest release and star count from the GitHub API (cached for an
   hour per visitor), points every **Download** button straight at the newest `-arm64.dmg`,
