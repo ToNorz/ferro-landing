@@ -10,7 +10,8 @@
 ## What it runs
 
 - macOS guests on Apple's Virtualization.framework, installed in one click from Apple's restore image or a local .ipsw. Near-native speed.
-- Linux ARM64 guests (Ubuntu, Fedora, Debian or any ARM64 ISO) on Virtualization.framework. Near-native speed. Rosetta for Linux runs x86 programs inside the guest.
+- Linux ARM64 guests (Ubuntu, Fedora, Debian, Kali or any ARM64 ISO) on Virtualization.framework or on Ferro's own engine. Near-native speed. Rosetta for Linux runs x86 programs inside the guest (Virtualization.framework).
+- The Ferro engine (new in 0.5): Ferro's own virtual machine monitor, written from scratch in Rust on Hypervisor.framework, for ARM64 Linux VMs. Display, keyboard and mouse, networking, shared folders, sound and microphone, clipboard, pause, suspend and snapshots; on macOS 15, in-kernel interrupt handling for faster disk and network I/O.
 - Windows 11 for ARM on Virtualization.framework (experimental) or QEMU with hardware acceleration. Near-native speed. Ferro gets the installer past TPM and Secure Boot checks and allows a local account.
 - Windows 10/11 and Linux x86_64 guests through the bundled QEMU, by emulation. Fine for light use.
 - Windows apps (.exe) without a VM through Wine, with Rosetta 2 for Intel code and DirectX translated to Metal. Each "bottle" is an isolated C: drive and registry.

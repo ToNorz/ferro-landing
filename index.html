@@ -123,7 +123,7 @@
             "name": "Can I run Linux on a Mac with Apple Silicon?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Any ARM64 Linux installer ISO, such as Ubuntu, Fedora or Debian, runs at near-native speed on Apple's Virtualization.framework. Rosetta for Linux runs x86 programs fast inside the ARM64 guest, and x86_64 Linux guests run through QEMU emulation."
+              "text": "Yes. Any ARM64 Linux installer ISO, such as Ubuntu, Fedora, Debian or Kali, runs at near-native speed on Apple's Virtualization.framework or on Ferro's own engine. Rosetta for Linux runs x86 programs fast inside the ARM64 guest, and x86_64 Linux guests run through QEMU emulation."
             }
           },
           {
@@ -197,8 +197,8 @@
       <div class="wrap hero__grid">
         <div class="hero__copy">
           <a class="release" href="https://github.com/ToNorz/ferro/releases/latest" data-release-link>
-            <span class="release__tag" data-version>v0.4.0</span>
-            <span class="release__text">Windows apps without a VM</span>
+            <span class="release__tag" data-version>v0.5.0</span>
+            <span class="release__text">Its own VM engine, written in Rust</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
 
@@ -255,9 +255,10 @@
           <p class="eyebrow">01 &mdash; Guests</p>
           <h2 id="guests-title">Run anything you need.</h2>
           <p class="section__lede">
-            ARM64 guests run directly on Apple&rsquo;s Virtualization.framework. When you need
-            something it can&rsquo;t do, like an x86 machine, Ferro switches to its built-in
-            QEMU and keeps the same controls.
+            ARM64 guests run directly on Apple&rsquo;s Virtualization.framework, and Linux can
+            also run on Ferro&rsquo;s own engine. When you need something they can&rsquo;t do,
+            like an x86 machine, Ferro switches to its built-in QEMU and keeps the same
+            controls.
           </p>
         </header>
 
@@ -275,7 +276,7 @@
           </div>
           <div class="table__row" role="row">
             <span class="guest" role="cell"><svg class="os os--linux" aria-hidden="true"><use href="#os-linux"/></svg>Linux <small>ARM64</small></span>
-            <span class="engine" role="cell">Virtualization.framework, from any installer ISO</span>
+            <span class="engine" role="cell">Virtualization.framework or Ferro&rsquo;s own engine, from any installer ISO</span>
             <span class="speed" role="cell" data-level="5"><b></b><b></b><b></b><b></b><b></b><em>Near-native</em></span>
           </div>
           <div class="table__row" role="row">
@@ -355,11 +356,42 @@
       </div>
     </section>
 
-    <!-- Windows apps spotlight -->
-    <section class="section section--tint" aria-labelledby="wine-title">
+    <!-- Ferro engine spotlight -->
+    <section class="section section--tint" aria-labelledby="engine-title">
       <div class="wrap split">
         <div>
-          <p class="eyebrow">03 &mdash; New in 0.4</p>
+          <p class="eyebrow">03 &mdash; New in 0.5</p>
+          <h2 id="engine-title">Its own virtual machine&nbsp;engine.</h2>
+          <p class="section__lede">
+            Ferro 0.5 brings the Ferro engine: a virtual machine monitor written from scratch
+            in Rust, right on the hypervisor built into macOS. Pick it for any ARM64 Linux VM
+            and install from an ISO, as with the other engines.
+          </p>
+          <ol class="steps">
+            <li><strong>Everything a desktop needs.</strong> A display that follows the window, keyboard and mouse, networking, shared folders, sound, microphone and clipboard.</li>
+            <li><strong>Pick up where you left off.</strong> Pause, suspend to disk and resume, with snapshots that keep the running session.</li>
+            <li><strong>Fast where it counts.</strong> On macOS&nbsp;15 the hypervisor handles interrupts itself, making disk and network I/O several times faster.</li>
+          </ol>
+        </div>
+
+        <div class="console" aria-label="What the Ferro engine gives a Linux VM">
+          <div class="console__bar"><span></span><span></span><span></span><em>Kali Linux on the Ferro engine</em></div>
+<pre><code><span class="c-dim">$</span> ferro --run kali
+<span class="c-key">engine</span>    Ferro VMM, on Hypervisor.framework
+<span class="c-key">boot</span>      UEFI &middot; Ferro logo, then Kali&rsquo;s
+<span class="c-key">devices</span>   disk, network, display, sound, folders
+<span class="c-key">input</span>     USB keyboard and tablet, no capture
+<span class="c-key">speed</span>     interrupts in the kernel, 3&ndash;4&times; faster I/O
+<span class="c-ok">running</span>   4 vCPUs &middot; 4 GiB</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windows apps spotlight -->
+    <section class="section" aria-labelledby="wine-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">04 &mdash; Windows apps</p>
           <h2 id="wine-title">Windows apps, no&nbsp;VM.</h2>
           <p class="section__lede">
             Many Windows programs don&rsquo;t need all of Windows. Drop an <code>.exe</code> on
@@ -389,7 +421,7 @@
     <section class="section section--compact" aria-labelledby="keys-title">
       <div class="wrap split split--keys">
         <div>
-          <p class="eyebrow">04 &mdash; Keyboard</p>
+          <p class="eyebrow">05 &mdash; Keyboard</p>
           <h2 id="keys-title">Every action has a shortcut.</h2>
           <p class="section__lede">
             And an optional mode that sends <kbd>&#8984;</kbd><kbd>Tab</kbd> and other system
@@ -411,7 +443,7 @@
     <section class="section" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <header class="section__head">
-          <p class="eyebrow">05 &mdash; Install</p>
+          <p class="eyebrow">06 &mdash; Install</p>
           <h2 id="install-title">Up and running in a minute.</h2>
         </header>
 
@@ -451,7 +483,7 @@ open target/release/Ferro.app</code></pre>
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <header class="section__head">
-          <p class="eyebrow">06 &mdash; Questions</p>
+          <p class="eyebrow">07 &mdash; Questions</p>
           <h2 id="faq-title">Virtual machines on a Mac, answered.</h2>
         </header>
 
@@ -474,7 +506,7 @@ open target/release/Ferro.app</code></pre>
           </details>
           <details class="faq__item">
             <summary><h3>Can I run Linux on a Mac with Apple Silicon?</h3></summary>
-            <p>Yes. Any ARM64 Linux installer ISO, such as Ubuntu, Fedora or Debian, runs at near-native speed on Apple&rsquo;s Virtualization.framework. Rosetta for Linux runs x86 programs fast inside the ARM64 guest, and x86_64 Linux guests run through QEMU emulation.</p>
+            <p>Yes. Any ARM64 Linux installer ISO, such as Ubuntu, Fedora, Debian or Kali, runs at near-native speed on Apple&rsquo;s Virtualization.framework or on Ferro&rsquo;s own engine. Rosetta for Linux runs x86 programs fast inside the ARM64 guest, and x86_64 Linux guests run through QEMU emulation.</p>
           </details>
           <details class="faq__item">
             <summary><h3>How do I run macOS in a virtual machine?</h3></summary>
@@ -513,6 +545,7 @@ open target/release/Ferro.app</code></pre>
           <li>Rust</li>
           <li>GPUI</li>
           <li>Virtualization.framework</li>
+          <li>Hypervisor.framework</li>
           <li>QEMU 11</li>
           <li>Wine</li>
         </ul>
@@ -527,7 +560,7 @@ open target/release/Ferro.app</code></pre>
           <path d="M0 0H42L56 14V56H0Z M0 68H42L56 82V124H0Z M0 136H42L56 150V192H0Z M0 204H42L56 218V260H0Z M0 272H42L56 286V328H0Z M68 0H110L124 14V56H68Z M136 0H178L192 14V56H136Z" fill="currentColor"/>
           <path d="M68 136H110L124 150V192H68Z" fill="var(--accent)"/>
         </svg>
-        <span>Ferro <span class="footer__version" data-version>v0.4.0</span></span>
+        <span>Ferro <span class="footer__version" data-version>v0.5.0</span></span>
       </div>
       <nav class="footer__links" aria-label="Footer">
         <a href="https://github.com/ToNorz/ferro">Source</a>
