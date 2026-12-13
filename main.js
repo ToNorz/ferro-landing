@@ -8,10 +8,11 @@
   const API = `https://api.github.com/repos/${REPO}`;
   const TTL = 60 * 60 * 1000;
 
-  async function cached(key, url) {
+  // `stale(v)` says a cached response is out of date however recent it is.
+  async function cached(key, url, stale = () => false) {
     try {
       const hit = JSON.parse(localStorage.getItem(key) || "null");
-      if (hit && Date.now() - hit.t < TTL) return hit.v;
+      if (hit && Date.now() - hit.t < TTL && !stale(hit.v)) return hit.v;
     } catch {}
     const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
     if (!res.ok) throw new Error(`${url}: ${res.status}`);
@@ -38,8 +39,21 @@
     })
     .catch(() => {});
 
+  // "v0.5.0" → [0, 5, 0], for comparing versions.
+  const parts = (tag) => (String(tag).match(/\d+/g) || []).map(Number);
+  const older = (a, b) => {
+    const [x, y] = [parts(a), parts(b)];
+    for (let i = 0; i < Math.max(x.length, y.length); i++) {
+      if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0);
+    }
+    return false;
+  };
+  // The version this page was published with. A cached release older than that was saved
+  // before the latest release came out, so ask GitHub again rather than show it.
+  const published = document.querySelector("[data-version]")?.textContent.trim();
+
   // Latest release: point Download straight at the .dmg and show version and size
-  cached("ferro:release", `${API}/releases/latest`)
+  cached("ferro:release", `${API}/releases/latest`, (rel) => !!published && older(rel.tag_name, published))
     .then((rel) => {
       const tag = rel.tag_name;
       const dmg = (rel.assets || []).find((a) => /arm64\.dmg$/.test(a.name));
