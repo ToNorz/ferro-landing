@@ -2,7 +2,7 @@
 
 > Ferro is a free, open source virtual machine (VM) app for Macs with Apple Silicon (M1, M2, M3, M4 and newer). It runs macOS, Windows 11 and Linux virtual machines side by side at near-native speed, and can run single Windows .exe programs through Wine without a VM. No account, no subscription, no telemetry. Licensed MIT or Apache-2.0.
 
-- Website: https://ferro-vm.vercel.app/
+- Website: https://ferro.colet.info/
 - Download (latest .dmg): https://github.com/ToNorz/ferro/releases/latest
 - Source code: https://github.com/ToNorz/ferro
 - Requirements: macOS 14 Sonoma or later, Apple Silicon Mac. Intel Macs are not supported.
